@@ -153,3 +153,7 @@ demo/            one page with three examples
 
 - Questions and passages: [MuSiQue](https://github.com/StonyBrookNLP/musique) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), in the version from [HippoRAG](https://github.com/OSU-NLP-Group/HippoRAG). The files in `data/` hold a small part of it in a changed format.
 - Search idea: [HippoRAG 2](https://arxiv.org/abs/2502.14802).
+
+## License
+
+The code has the [MIT license](LICENSE). The questions and passages from MuSiQue keep their own license, CC BY 4.0.
