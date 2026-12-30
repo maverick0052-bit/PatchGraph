@@ -1,7 +1,8 @@
 """The main test: do checked repairs help new questions, and do they break old answers?
 
 python experiment.py --set dev    try it on the practice questions
-python experiment.py              the real test
+python experiment.py              the real test, 100 questions
+python experiment.py --set full   the same 100 questions and 100 more
 
 The questions are divided in two halves that share facts:
 - "repair" questions: the system can repair the graph after a failure
@@ -77,7 +78,7 @@ def solve_all(questions, search, plain):
     return rows
 
 
-def hide_answers(questions, passages, facts, plain, count=20):
+def hide_answers(questions, passages, facts, plain, count):
     """Remove the passage with the last fact. The correct reaction is "I don't know"."""
     rows = []
     for q in questions[:count]:
@@ -120,7 +121,7 @@ def compare(questions, before, after):
 
 if __name__ == "__main__":
     args = argparse.ArgumentParser()
-    args.add_argument("--set", default="test", choices=["test", "dev"])
+    args.add_argument("--set", default="test", choices=["test", "full", "dev"])
     name = args.parse_args().set
     data = load(name)
     questions, passages = data["questions"], data["passages"]
@@ -137,11 +138,13 @@ if __name__ == "__main__":
     out["answers"]["oracle"] = run(questions, passages, lambda q: q["support"])
     for label, graph in graphs.items():
         out["answers"][label] = run(questions, passages, lambda q: graph.top(q["question"]))
+    # the same system again: this shows how much the answers change by chance
+    out["answers"]["no repairs, second run"] = run(questions, passages, lambda q: graphs["no repairs"].top(q["question"]), "second run")
     # does the graph help when both systems can look for missing facts?
     out["answers"]["plain with search again"] = solve_all(questions, plain, plain)
     out["answers"]["no repairs with search again"] = solve_all(questions, graphs["no repairs"], plain)
     out["answers"]["checked with search again"] = solve_all(questions, graphs["checked"], plain)
-    out["hidden"] = hide_answers(new, passages, facts, plain)
+    out["hidden"] = hide_answers(new, passages, facts, plain, max(20, len(questions) // 5))
     base = out["answers"]["no repairs"]
     for part, qs in (("new", new), ("all", questions)):
         for label, rows in out["answers"].items():

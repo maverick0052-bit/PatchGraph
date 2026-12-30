@@ -64,6 +64,8 @@ try {
     if ($LASTEXITCODE -ne 0) { Write-Step "RUN STOPPED: the check after the dev experiment did not pass (exit $LASTEXITCODE)"; return }
     Invoke-Stage 'test-facts' @('chat', 'embed') 'tools\extract.py test vectors'
     Invoke-Stage 'test-experiment' @('chat', 'embed', 'rerankCpu') 'experiment.py'
+    Invoke-Stage 'full-facts' @('chat', 'embed') 'tools\extract.py full vectors'
+    Invoke-Stage 'full-experiment' @('chat', 'embed', 'rerankCpu') 'experiment.py --set full'
     Write-Step 'RUN FINISHED'
 } catch { Write-Step "RUN FAILED: $_" }
 finally { Stop-Servers; Write-Step 'servers stopped' }

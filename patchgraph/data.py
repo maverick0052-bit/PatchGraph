@@ -79,7 +79,9 @@ def build(questions):
 if __name__ == "__main__":
     questions = json.load(open(sys.argv[1], encoding="utf-8"))
     test, dev = sample(questions, 200, 50)
-    for name, part in (("test", related(test, 100)), ("dev", dev)):
+    small = related(test, 100)
+    # "full" starts with the small test, so the facts that were extracted for it are used again
+    for name, part in (("test", small), ("full", small + [q for q in test if q not in small]), ("dev", dev)):
         passages, rows = build(part)
         with open(f"data/{name}.json", "w", encoding="utf-8") as f:
             json.dump({"passages": passages, "questions": rows}, f, indent=1, ensure_ascii=False)

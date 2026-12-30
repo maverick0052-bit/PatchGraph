@@ -53,7 +53,7 @@ def report(rows):
 if __name__ == "__main__":
     args = argparse.ArgumentParser()
     args.add_argument("system", choices=["plain", "graph", "oracle"])
-    args.add_argument("--set", default="test", choices=["test", "dev"])
+    args.add_argument("--set", default="test", choices=["test", "full", "dev"])
     args = args.parse_args()
     data = load(args.set)
     if args.system == "plain":
