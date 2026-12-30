@@ -16,14 +16,14 @@ flowchart TD
     C1 -- yes --> C2{Check 2: are earlier correct answers still correct?}
     C2 -- no --> X
     C2 -- yes --> V[Saved in the graph]
-    V -. undo .-> X
+    V -. undo .-> U[Marked as undone]
 ```
 
 To see three real examples step by step, download this repository and open [demo/index.html](demo/index.html) in a browser.
 
 ## Result in short
 
-**The saved repairs did not improve new questions.** On the 45 test questions that were kept apart for this check, every score was the same with and without the repairs.
+**The saved repairs did not improve new questions.** On the 45 test questions that were kept apart for this check, exact, F1 and recall were the same with and without the repairs.
 
 What helped a little was a different part: looking for the missing fact after a failure and asking again. It raised the graph system from 26% to 30% exact answers and broke no correct answer.
 
@@ -69,8 +69,8 @@ Each row changes one thing. The range in brackets is the 95% range. It is calcul
 - **The one question that a repair fixed was its own.** The saved fact was almost the full answer to the question that caused it. This is not proof that repairs help in general.
 - **Graph search was not clearly better than plain search.** Both ranges include zero.
 - **Search again gave a small gain.** On all questions it fixed 4 answers and broke none, for about twice the tokens.
-- **The checks were hardly tested.** Check 1 rejected one repair because the quote was not an exact copy, although the passage supports the fact. Check 2 rejected nothing.
-- **It often admits that a fact is missing.** When the passage with the answer was removed, it said "I don't know" for 16 of 20 questions.
+- **The checks had little to do in the test.** Check 1 rejected one repair because the quote was not an exact copy, although the passage supports the fact. In the practice run, check 1 rejected 7 of 9 repairs. Check 2 rejected nothing in both runs.
+- **It notices when a fact is missing, but it is also too careful.** For 20 questions, the passage with the answer was removed, and the graph system with search again said "I don't know" 16 times. With the passage in place, it still said this for 6 of the same 20.
 
 ## Limits
 
@@ -89,7 +89,7 @@ Each row changes one thing. The range in brackets is the 95% range. It is calcul
 5. **Repair.** If a passage holds the fact but the graph does not, the model proposes the new link with a quote.
 6. **Check 1, proof.** The quote must be an exact copy from the passage, and the model must agree that it proves the fact.
 7. **Check 2, regression test.** Earlier correct answers must stay correct with the new link.
-8. **Undo.** Each repair has a number in the results file and can be taken back.
+8. **Undo.** Each saved repair has a number in the results file. `undo.py` marks it as undone there.
 
 The questions are divided in two parts. The system can repair the graph on 55 "repair" questions. The other 45 are "new": they only use the repaired graph, so they show if a repair helps other questions.
 
