@@ -25,7 +25,7 @@ To see three real examples step by step, download this repository and open [demo
 
 **The saved repairs did not improve new questions.** On the 45 test questions that were kept apart for this check, exact, F1 and recall were the same with and without the repairs.
 
-What helped a little was a different part: looking for the missing fact after a failure and asking again. It raised the graph system from 26% to 30% exact answers and broke no correct answer.
+A different part may help a little: looking for the missing fact after a failure and asking again. It raised the graph system from 26% to 30% exact answers and broke no correct answer.
 
 ### All 100 test questions
 
@@ -68,13 +68,13 @@ Each row changes one thing. The range in brackets is the 95% range. It is calcul
 - **Repairs did not carry over.** The system proposed 7 repairs and saved 6. They changed the passages of only 1 of the 45 new questions, and no answer score.
 - **The one question that a repair fixed was its own.** The saved fact was almost the full answer to the question that caused it. This is not proof that repairs help in general.
 - **Graph search was not clearly better than plain search.** Both ranges include zero.
-- **Search again gave a small gain.** On all questions it fixed 4 answers and broke none, for about twice the tokens.
+- **Search again may give a small gain.** On all questions it fixed 4 answers and broke none, for about twice the tokens.
 - **The checks had little to do in the test.** Check 1 rejected one repair because the quote was not an exact copy, although the passage supports the fact. In the practice run, check 1 rejected 7 of 9 repairs. Check 2 rejected nothing in both runs.
 - **It notices when a fact is missing, but it is also too careful.** For 20 questions, the passage with the answer was removed, and the graph system with search again said "I don't know" 16 times. With the passage in place, it still said this for 6 of the same 20.
 
 ## Limits
 
-- There are only 100 test questions, chosen because they share facts with each other. The set was cut from 200 before any graph score was seen, but the larger set had been scored earlier with an older model, on plain search only.
+- There are only 100 test questions, chosen because they share facts with each other. The set was cut from 200 before any graph score was seen, but the larger set had been scored earlier with an older model, once with plain search and once with the correct passages given.
 - Each system ran once.
 - The answers come from a local 9B model. It gets only 35% exact even with the correct passages.
 - Only 7 repairs were proposed, which is too few for a strong conclusion about repairs.
