@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.npy
+*.log
+data/musique.json
+data/cache.db
+tools/llama/
+tools/models/
+tools/run_all.done

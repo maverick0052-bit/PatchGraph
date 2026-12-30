@@ -1,0 +1,6 @@
+{
+ "same": 0.9,
+ "follow": 0.5,
+ "fact_count": 10,
+ "passage_weight": 0.1
+}
