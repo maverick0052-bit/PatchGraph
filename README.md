@@ -75,6 +75,7 @@ Each row changes one thing. The range in brackets is the 95% range. It is calcul
 ## Limits
 
 - There are only 100 test questions, chosen because they share facts with each other. The set was cut from 200 before any graph score was seen, but the larger set had been scored earlier with an older model, once with plain search and once with the correct passages given.
+- **A larger test was started and not finished.** It has the same 100 questions and 100 more, a repeat run that measures chance, and 40 questions with the answer removed. It reached its time limit before the final answers, so it has no scores. The code and the questions are here, and the settings are the same.
 - Each system ran once.
 - The answers come from a local 9B model. It gets only 35% exact even with the correct passages.
 - Only 7 repairs were proposed, which is too few for a strong conclusion about repairs.
@@ -130,7 +131,7 @@ Add a number at the end, such as `3`, to undo that repair. This marks it as undo
    powershell -ExecutionPolicy Bypass -File tools\run_all.ps1
    ```
 
-The full run took about 6.5 hours on an RTX 5060 with 8 GB. The script starts and stops the model servers itself. If it stops, start it again and it continues. It replaces `data\settings.json` and the results files with new ones.
+The practice run and the 100-question test took about 6.5 hours on an RTX 5060 with 8 GB. The script then starts the larger test, `experiment.py --set full`, which needs at least 7 more hours. To leave it out, delete the two lines with `full` in the script. The script starts and stops the model servers itself. If it stops, start it again and it continues. It replaces `data\settings.json` and the results files with new ones.
 
 The code can also use Google Gemini for the answers. For this, copy `.env.example` to `.env` and add a key. The published results do not use it.
 
@@ -144,7 +145,7 @@ tune.py          choose the graph settings on the practice questions
 undo.py          show or undo saved repairs
 tests/           20 tests that need no models
 tools/           scripts for the full run on Windows
-data/            100 test questions, 50 practice questions, chosen settings
+data/            100 test questions, the larger set of 200, 50 practice questions, chosen settings
 results/         all answers, repairs and scores of both sets
 demo/            one page with three examples
 ```
